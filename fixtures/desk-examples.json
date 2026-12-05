@@ -1,0 +1,86 @@
+{
+  "desk": {
+    "desk": "operator",
+    "revision": 1,
+    "allow": [
+      "field",
+      "commercial"
+    ],
+    "deny": [
+      "commercial"
+    ]
+  },
+  "query": {
+    "address": "172 E. Rivière Rd",
+    "district": "North Shore",
+    "question": "¿Debo hervir el agua?",
+    "language": "es"
+  },
+  "source": {
+    "source": "record-1",
+    "version": 1,
+    "caption": "North Shore field bulletin dated Tuesday",
+    "effective": 0,
+    "expires": 750000,
+    "audience": "field",
+    "details": {
+      "topic": "boil",
+      "district": "north shore",
+      "street": "E Riviere Rd",
+      "start": 100,
+      "stop": 199,
+      "severity": "restriction",
+      "translations": {
+        "en": "North Shore restriction active.",
+        "es": "La restricción sigue vigente."
+      }
+    }
+  },
+  "after": {
+    "status": "unknown",
+    "briefing": []
+  },
+  "result": {
+    "status": "complete",
+    "unconfirmed": []
+  },
+  "dirty": {
+    "start": 200
+  },
+  "amend": {
+    "start": 180
+  },
+  "sources": [
+    {
+      "source": "record-1",
+      "version": 1,
+      "caption": "North Shore field bulletin dated Tuesday",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "topic": "boil",
+        "district": "north shore",
+        "street": "E Riviere Rd",
+        "start": 100,
+        "stop": 199,
+        "severity": "restriction",
+        "translations": {
+          "en": "North Shore restriction active.",
+          "es": "La restricción sigue vigente."
+        }
+      }
+    }
+  ],
+  "canary_query": {
+    "question": "water taste",
+    "language": "fr"
+  },
+  "canary_result": {
+    "status": "clarify",
+    "briefing": []
+  },
+  "query_action": "lookup-advisories",
+  "answer_action": "build-address-briefing",
+  "channel": "resident-bulletin"
+}

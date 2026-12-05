@@ -1,0 +1,356 @@
+[
+  {
+    "action": "grant-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "allow": [
+        "field",
+        "commercial"
+      ],
+      "deny": [
+        "commercial"
+      ]
+    },
+    "expect": {
+      "desk": "operator",
+      "revision": 1
+    }
+  },
+  {
+    "action": "desk-access",
+    "data": {
+      "desk": "operator",
+      "at": 600000
+    },
+    "expect": {
+      "audiences": [
+        "field"
+      ]
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-1",
+      "version": 1,
+      "caption": "North Shore field bulletin dated Tuesday",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "topic": "boil",
+        "district": "north shore",
+        "street": "E Riviere Rd",
+        "start": 100,
+        "stop": 199,
+        "severity": "restriction",
+        "translations": {
+          "en": "North Shore restriction active.",
+          "es": "La restricción sigue vigente."
+        }
+      }
+    },
+    "expect": {
+      "version": 1,
+      "enabled": true,
+      "source": "record-1"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "malformed",
+      "version": 1,
+      "caption": "North Shore field bulletin dated Tuesday",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "topic": "boil",
+        "district": "north shore",
+        "street": "E Riviere Rd",
+        "start": 200,
+        "stop": 199,
+        "severity": "restriction",
+        "translations": {
+          "en": "North Shore restriction active.",
+          "es": "La restricción sigue vigente."
+        }
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "lookup-advisories",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "¿Debo hervir el agua?",
+        "language": "es"
+      }
+    },
+    "expect": {
+      "policy_revision": 1,
+      "source_generation": 1
+    }
+  },
+  {
+    "action": "build-address-briefing",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "¿Debo hervir el agua?",
+        "language": "es"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 1,
+      "answer": "first-shift"
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "¿Debo hervir el agua?",
+        "language": "es"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 1,
+      "evidence_at": 600000
+    }
+  },
+  {
+    "action": "queue-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "¿Debo hervir el agua?",
+        "language": "es"
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "resident-bulletin"
+    },
+    "expect": {
+      "state": "pending",
+      "channel": "resident-bulletin"
+    }
+  },
+  {
+    "action": "preview-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "¿Debo hervir el agua?",
+        "language": "es"
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "resident-bulletin"
+    },
+    "expect": {
+      "status": "complete",
+      "answer_version": 1
+    }
+  },
+  {
+    "action": "explain-lookup-advisories",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "water taste",
+        "language": "fr"
+      }
+    },
+    "expect": {
+      "decision": "clarify"
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "record-1",
+      "version": 2,
+      "caption": "North Shore field bulletin dated Tuesday",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "topic": "boil",
+        "district": "north shore",
+        "street": "E Riviere Rd",
+        "start": 180,
+        "stop": 199,
+        "severity": "restriction",
+        "translations": {
+          "en": "North Shore restriction active.",
+          "es": "La restricción sigue vigente."
+        }
+      }
+    },
+    "expect": {
+      "version": 2,
+      "source": "record-1"
+    }
+  },
+  {
+    "action": "explain-lookup-advisories",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "¿Debo hervir el agua?",
+        "language": "es"
+      }
+    },
+    "expect": {
+      "decision": "unknown"
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "¿Debo hervir el agua?",
+        "language": "es"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "error": 410
+  },
+  {
+    "action": "reconcile-deliveries",
+    "data": {
+      "desk": "operator",
+      "at": 600000
+    },
+    "expect": {
+      "eligible": [],
+      "invalidated": [
+        {
+          "delivery": "filing-004",
+          "reason": "answer_stale"
+        }
+      ]
+    }
+  },
+  {
+    "action": "cancel-delivery",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "¿Debo hervir el agua?",
+        "language": "es"
+      },
+      "version": 1,
+      "answer": "first-shift",
+      "delivery": "filing-004",
+      "channel": "resident-bulletin"
+    },
+    "expect": {
+      "state": "canceled"
+    }
+  },
+  {
+    "action": "build-address-briefing",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "¿Debo hervir el agua?",
+        "language": "es"
+      },
+      "version": 2,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "version": 2
+    }
+  },
+  {
+    "action": "answer-diff",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "¿Debo hervir el agua?",
+        "language": "es"
+      },
+      "version": 1,
+      "answer": "first-shift"
+    },
+    "expect": {
+      "changed": []
+    }
+  },
+  {
+    "action": "block-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "at": 600000,
+      "reason": "shift ended"
+    },
+    "expect": {
+      "blocked": true
+    }
+  },
+  {
+    "action": "read-answer",
+    "data": {
+      "desk": "operator",
+      "at": 600000,
+      "query": {
+        "address": "172 E. Rivière Rd",
+        "district": "North Shore",
+        "question": "¿Debo hervir el agua?",
+        "language": "es"
+      },
+      "version": 2,
+      "answer": "first-shift"
+    },
+    "error": 403
+  }
+]
