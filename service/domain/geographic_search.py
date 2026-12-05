@@ -3,7 +3,7 @@
 import re
 import unicodedata
 
-from . import jurisdictions, notices
+from . import jurisdictions, notices, service_points
 from .notices import identifier, integer, label
 
 
@@ -43,7 +43,7 @@ def request(data):
 def retrieval(db, desk, at, query):
     policy = jurisdictions.effective(db, desk, at)
     entries = notices.eligible(db, policy["audiences"], at)
-    matches, report = evaluate(entries, query)
+    matches, report = evaluate_located(db, entries, query, at)
     return {
         "desk": desk,
         "policy_revision": policy["revision"],
@@ -51,6 +51,36 @@ def retrieval(db, desk, at, query):
         "report": report,
         "citations": [notices.citation(item) for item in matches],
     }
+
+
+def evaluate_located(db, entries, query, at):
+    """Evaluate the request at each possible current location of the premise.
+
+    A door number read off an old bill may now belong to a different service
+    point.  A bill date pins the point that owned the number then; a verified
+    meter number pins the point itself; without either, every point that has
+    owned the number is possible.  Evidence from a single alternative is only
+    used when every alternative yields the same decision and the same
+    citations.
+    """
+    if not query["topics"]:
+        return [], {"status": "clarify", "topics": [], "briefing": []}
+    plan = service_points.candidates_for(db, query, at)
+    if not plan:
+        return [], {"status": "unknown", "briefing": [],
+                    "unconfirmed": sorted(query["topics"])}
+    outcomes = []
+    for candidate in plan:
+        local = {**query, "district": candidate["district"],
+                 "street": candidate["street"], "number": candidate["number"]}
+        outcomes.append(evaluate(entries, local))
+    matches, report = outcomes[0]
+    citations = [notices.citation(item) for item in matches]
+    for other_matches, other_report in outcomes[1:]:
+        if other_report != report or [notices.citation(item) for item in other_matches] != citations:
+            return [], {"status": "conflict", "briefing": [],
+                        "unconfirmed": sorted(query["topics"])}
+    return matches, report
 
 
 def search(db, data):
@@ -130,8 +160,15 @@ def parse_query(value):
     district = zone(value["district"])
     if not district:
         raise ValueError("District must include letters or numbers")
+    bill_date = value.get("bill_date")
+    if bill_date is not None:
+        bill_date = integer(bill_date, "bill_date")
+    meter = value.get("meter")
+    if meter is not None:
+        meter = service_points.meter_id(meter)
     return {"number": number, "street": street, "district": district, "topics": desired,
-            "language": enum(value.get("language", "en"), LANGUAGES, "language")}
+            "language": enum(value.get("language", "en"), LANGUAGES, "language"),
+            "bill_date": bill_date, "meter": meter}
 
 
 def encompasses(detail, query):

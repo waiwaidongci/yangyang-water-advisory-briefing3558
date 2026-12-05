@@ -1,11 +1,13 @@
 """Bind operations for the CLI and HTTP entry points."""
 
-from . import notices, jurisdictions, geographic_search, customer_briefings, bulletin_dispatch
+from . import (notices, jurisdictions, geographic_search, customer_briefings,
+               bulletin_dispatch, service_points)
 
 
 def configure(db):
     notices.configure(db)
     jurisdictions.configure(db)
+    service_points.configure(db)
     customer_briefings.configure(db)
     bulletin_dispatch.configure(db)
 
@@ -14,6 +16,11 @@ ACTIONS = {
     "publish-source": notices.publish,
     "withdraw-source": notices.withdraw,
     "source-history": notices.history,
+    "register-service-point": service_points.register,
+    "move-service-point": service_points.move,
+    "renumber-address": service_points.renumber,
+    "resolve-address": service_points.resolve,
+    "service-point-history": service_points.history,
     "grant-desk": jurisdictions.grant,
     "desk-access": jurisdictions.inspect,
     "block-desk": jurisdictions.freeze,

@@ -160,7 +160,10 @@ def compose_partial(report):
 
 
 def compose_empty(report):
-    if report["status"] == "clarify":
+    if report["status"] == "conflict":
+        headline = ("Possible service points disagree; confirm the water meter "
+                    "before sending a briefing")
+    elif report["status"] == "clarify":
         headline = "Specify a supported topic: pressure, boiling notices, or tests"
     else:
         headline = "Follow local utility instructions; the requested notices could not be verified"
